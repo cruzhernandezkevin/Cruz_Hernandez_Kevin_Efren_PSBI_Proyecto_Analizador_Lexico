@@ -1,0 +1,13 @@
+// programa2.cotz — Expresiones aritméticas, relacionales, flotantes y listas
+definir base = 1250.75;
+definir cantidad_total = 12;
+definir impuesto_iva = base * 0.16;
+
+definir total = (base + impuesto_iva) * cantidad_total - 100 / 4 % 3;
+
+si total != 0 && !(total <= 99.5) || verdadero == falso {
+    mostrar(total);
+}
+
+definir precios = [10, 20.5, 30];
+definir x2 = precios[0] + precios[1];

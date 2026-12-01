@@ -1,0 +1,31 @@
+Token List:
+1: (OPERATOR, "=")
+2: (NUMBER_INT, "5")
+3: (DELIMITER, ";")
+4: (IDENTIFIER, "y")
+5: (OPERATOR, "=")
+6: (OPERATOR, "+")
+7: (NUMBER_INT, "1")
+8: (DELIMITER, ";")
+9: (OPERATOR, "=")
+10: (NUMBER_INT, "2")
+11: (DELIMITER, ";")
+12: (OPERATOR, "=")
+13: (STRING, "ok")
+14: (DELIMITER, ";")
+15: (OPERATOR, "=")
+16: (DELIMITER, ";")
+17: (KEYWORD, "precio")
+18: (OPERATOR, "=")
+19: (NUMBER_INT, "100")
+20: (DELIMITER, ";")
+
+Error List:
+Line 2, Column 1: Invalid identifier '123abc': an identifier cannot start with a digit.
+Line 3, Column 5: Invalid identifier '@total': illegal character '@' (only ASCII letters, digits and '_' are allowed, and it must not start with a digit).
+Line 4, Column 1: Invalid identifier 'mi$var': illegal character '$' (only ASCII letters, digits and '_' are allowed, and it must not start with a digit).
+Line 5, Column 1: Invalid identifier 'canción': illegal character 'ó' (only ASCII letters, digits and '_' are allowed, and it must not start with a digit).
+Line 6, Column 1: Invalid identifier '9a': an identifier cannot start with a digit.
+Line 6, Column 6: Invalid identifier '1_000': an identifier cannot start with a digit.
+
+Summary: 20 token(s), 6 lexical error(s).

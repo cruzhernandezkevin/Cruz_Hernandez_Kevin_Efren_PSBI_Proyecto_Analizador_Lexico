@@ -1,0 +1,6 @@
+// errores1.cotz — Símbolos desconocidos
+x = 10 $ 2;
+y = precio # nota
+z = 5 @ 3 ~ 2 ^ 1;
+w = a & b | c;
+objeto.campo = 1;

@@ -1,0 +1,101 @@
+digraph Cotiza {
+  rankdir=TB; bgcolor="white"; pad=0.4; nodesep=0.22; ranksep=0.55; dpi=170;
+  fontname="DejaVu Sans"; labelloc=b; fontsize=17;
+  label="\nAutómata finito determinista del lexer de Cotiza (resumen por clases de caracteres)\nVerde: acepta y produce un token  ·  Gris: acepta y descarta (espacios, comentarios)  ·  Rojo: error léxico (se reporta línea/columna y el análisis continúa)\nL = [A-Za-z_]   D = [0-9]   W = L | D   B = carácter ajeno al lenguaje (ni espacio, letra, dígito, '.', '\"', operador o delimitador)\nSe acepta siempre el lexema más largo (máxima coincidencia). IDENTIFIER pasa a KEYWORD si el lexema está en la lista de reservadas.";
+  node [fontname="DejaVu Sans", fontsize=12, shape=circle, style=filled, fillcolor="#FFFFFF", color="#444444", penwidth=1.4];
+  edge [fontname="DejaVu Sans", fontsize=11, color="#555555", arrowsize=0.8];
+
+  start [shape=point, width=0.12, fillcolor="#222222"];
+  q0 [label="q0\ninicio", fillcolor="#EEF2F7"];
+  start -> q0;
+
+  // aceptación de tokens (doble círculo, verde)
+  node [shape=doublecircle, fillcolor="#DDF2DD", color="#2E7D32"];
+  ID    [label="IDENTIFIER\no KEYWORD"];
+  INT   [label="NUMBER\n_INT"];
+  FLT   [label="NUMBER\n_FLOAT"];
+  STR   [label="STRING"];
+  DIV   [label="OPERATOR\n/"];
+  OP1   [label="OPERATOR\n+ - * % =\n< > !"];
+  OP2   [label="OPERATOR\n== != <= >="];
+  OP3   [label="OPERATOR\n&& ||"];
+  DEL   [label="DELIMITER"];
+  // aceptación sin token (se descarta, gris)
+  node [fillcolor="#E6E6E6", color="#777777"];
+  WS    [label="espacios\n(se descarta)"];
+  LCOM  [label="comentario\n//\n(se descarta)"];
+  BCOM  [label="comentario\n/* */\n(se descarta)"];
+
+  // estados intermedios
+  node [shape=circle, fillcolor="#FFFFFF", color="#444444"];
+  DOT1  [label="d+ '.'"];
+  BSL   [label="'/' '*'\ncuerpo"];
+  BST   [label="'*'\nvisto"];
+  SIN   [label="'\"'\ncuerpo"];
+  ESC   [label="'\\'"];
+  AMP   [label="& o |\nsolo uno"];
+  DOT0  [label="'.'"];
+
+  // errores (rojo)
+  node [shape=doublecircle, fillcolor="#FBE0E0", color="#C62828"];
+  EID   [label="ERROR\nidentificador\ninválido"];
+  ENUM  [label="ERROR\nnúmero mal\nformado"];
+  ESTR  [label="ERROR\ncadena sin\ncerrar"];
+  ECOM  [label="ERROR\ncomentario sin\ncerrar"];
+  ESYM  [label="ERROR\nsímbolo\ndesconocido"];
+
+  // transiciones desde q0
+  q0 -> WS   [label="espacio, tab, \\n"];
+  q0 -> ID   [label="L = [A-Za-z_]"];
+  q0 -> INT  [label="D = [0-9]"];
+  q0 -> SIN  [label="\""];
+  q0 -> DIV  [label="/"];
+  q0 -> OP1  [label="+ - * % = < > !"];
+  q0 -> AMP  [label="& |"];
+  q0 -> DEL  [label="; , ( ) { } [ ]"];
+  q0 -> DOT0 [label="."];
+  q0 -> EID  [label="B: ilegal + palabra\n(@total, canción)"];
+  q0 -> ESYM [label="B suelto ($ # @ ~ ^ ?)"];
+
+  WS  -> WS  [label="espacio"];
+
+  // identificadores
+  ID  -> ID  [label="W = L | D"];
+  ID  -> EID [label="B (mi$var)"];
+
+  // números
+  INT -> INT  [label="D"];
+  INT -> DOT1 [label="."];
+  INT -> EID  [label="L (123abc)"];
+  DOT1 -> FLT [label="D"];
+  DOT1 -> ENUM [label="otro\n(3.  3.a)"];
+  FLT -> FLT  [label="D"];
+  FLT -> ENUM [label="'.' o L\n(1.2.3  3.14abc)"];
+  DOT0 -> ENUM [label="D (.5)"];
+  DOT0 -> ESYM [label="otro"];
+
+  // cadenas
+  SIN -> SIN  [label="cualquier carácter\nsalvo \" \\ \\n"];
+  SIN -> ESC  [label="\\"];
+  ESC -> SIN  [label="cualquiera\nsalvo \\n"];
+  SIN -> STR  [label="\""];
+  SIN -> ESTR [label="\\n o fin de archivo"];
+
+  // división / comentarios
+  DIV -> LCOM [label="/"];
+  LCOM -> LCOM [label="no \\n"];
+  DIV -> BSL  [label="*"];
+  BSL -> BSL  [label="no *"];
+  BSL -> BST  [label="*"];
+  BST -> BST  [label="*"];
+  BST -> BSL  [label="no * ni /"];
+  BST -> BCOM [label="/"];
+  BSL -> ECOM [label="fin de archivo"];
+  BST -> ECOM [label="fin de archivo"];
+
+  // operadores
+  OP1 -> OP2 [label="= (tras = ! < >)"];
+  AMP -> OP3 [label="mismo carácter\n(&& ||)"];
+  AMP -> ESYM [label="otro ( & o | suelto )"];
+
+}

@@ -1,0 +1,40 @@
+Token List:
+1: (IDENTIFIER, "x")
+2: (OPERATOR, "=")
+3: (NUMBER_INT, "10")
+4: (NUMBER_INT, "2")
+5: (DELIMITER, ";")
+6: (IDENTIFIER, "y")
+7: (OPERATOR, "=")
+8: (KEYWORD, "precio")
+9: (IDENTIFIER, "nota")
+10: (IDENTIFIER, "z")
+11: (OPERATOR, "=")
+12: (NUMBER_INT, "5")
+13: (NUMBER_INT, "3")
+14: (NUMBER_INT, "2")
+15: (NUMBER_INT, "1")
+16: (DELIMITER, ";")
+17: (IDENTIFIER, "w")
+18: (OPERATOR, "=")
+19: (IDENTIFIER, "a")
+20: (IDENTIFIER, "b")
+21: (IDENTIFIER, "c")
+22: (DELIMITER, ";")
+23: (IDENTIFIER, "objeto")
+24: (IDENTIFIER, "campo")
+25: (OPERATOR, "=")
+26: (NUMBER_INT, "1")
+27: (DELIMITER, ";")
+
+Error List:
+Line 2, Column 8: Unknown symbol '$' detected.
+Line 3, Column 12: Unknown symbol '#' detected.
+Line 4, Column 7: Unknown symbol '@' detected.
+Line 4, Column 11: Unknown symbol '~' detected.
+Line 4, Column 15: Unknown symbol '^' detected.
+Line 5, Column 7: Unknown symbol '&' detected. Did you mean '&&'?
+Line 5, Column 11: Unknown symbol '|' detected. Did you mean '||'?
+Line 6, Column 7: Unknown symbol '.' detected. Cotiza has no member access; decimals need digits on both sides (e.g. 0.5).
+
+Summary: 27 token(s), 8 lexical error(s).

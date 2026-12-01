@@ -1,0 +1,19 @@
+// programa1.cotz — Cotización completa con productos, servicios y descuento
+cotizacion "COT-2026-001" {
+    cliente "Clinica Dental Sonrisa";
+    definir tasa_iva = 0.16;
+
+    producto "Silla ergonomica" cantidad 4 precio 1899.90;
+    producto "Escritorio" cantidad 1 precio 5200;
+    servicio "Instalacion" precio 350;
+
+    /* Descuento por volumen:
+       aplica solo a clientes frecuentes */
+    si subtotal >= 5000 && cliente_frecuente {
+        descuento 5;
+    } sino {
+        descuento 0;
+    }
+
+    mostrar(total);
+}

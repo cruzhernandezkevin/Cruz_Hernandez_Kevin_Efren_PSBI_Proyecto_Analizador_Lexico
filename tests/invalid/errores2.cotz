@@ -1,0 +1,7 @@
+// errores2.cotz — Identificadores inválidos
+123abc = 5;
+y = @total + 1;
+mi$var = 2;
+canción = "ok";
+9a = 1_000;
+precio = 100;

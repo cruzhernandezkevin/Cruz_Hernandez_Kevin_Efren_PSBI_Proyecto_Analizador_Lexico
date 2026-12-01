@@ -1,0 +1,9 @@
+// errores3.cotz — Mezcla: números mal formados, cadenas, escapes y comentarios
+a = 3. + .5;
+b = 1.2.3 + 3.14abc;
+c = "sin cerrar
+d = "escape \q invalido";
+e = 10 $ 2;
+f = 8;
+/* este comentario nunca se cierra
+g = 1;

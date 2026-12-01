@@ -1,0 +1,36 @@
+Token List:
+1: (IDENTIFIER, "a")
+2: (OPERATOR, "=")
+3: (OPERATOR, "+")
+4: (DELIMITER, ";")
+5: (IDENTIFIER, "b")
+6: (OPERATOR, "=")
+7: (OPERATOR, "+")
+8: (DELIMITER, ";")
+9: (IDENTIFIER, "c")
+10: (OPERATOR, "=")
+11: (IDENTIFIER, "d")
+12: (OPERATOR, "=")
+13: (STRING, "escape \q invalido")
+14: (DELIMITER, ";")
+15: (IDENTIFIER, "e")
+16: (OPERATOR, "=")
+17: (NUMBER_INT, "10")
+18: (NUMBER_INT, "2")
+19: (DELIMITER, ";")
+20: (IDENTIFIER, "f")
+21: (OPERATOR, "=")
+22: (NUMBER_INT, "8")
+23: (DELIMITER, ";")
+
+Error List:
+Line 2, Column 5: Malformed number '3.': a decimal number needs at least one digit after the '.'.
+Line 2, Column 10: Malformed number '.5': a decimal number needs at least one digit before the '.'.
+Line 3, Column 5: Malformed number '1.2.3': a number may contain at most one '.' with digits on both sides.
+Line 3, Column 13: Malformed number '3.14abc': a number cannot be immediately followed by letters.
+Line 4, Column 5: Unterminated string: missing closing '"' before the end of the line.
+Line 5, Column 13: Invalid escape sequence '\q' in string (valid ones: \n, \t, \r, \", \\).
+Line 6, Column 8: Unknown symbol '$' detected.
+Line 8, Column 1: Unterminated block comment: '/*' is never closed with '*/'.
+
+Summary: 23 token(s), 8 lexical error(s).

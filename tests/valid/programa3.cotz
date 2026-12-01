@@ -1,0 +1,8 @@
+// programa3.cotz — Cadenas con escapes, comentarios y palabras reservadas vs identificadores
+cliente "Juan \"El Güero\" Pérez";
+servicio "Linea 1\nLinea 2\tcon tabulador y barra \\";
+/* comentario /* con asteriscos ** y barras // dentro */
+cantidad2 = cliente_frecuente;   // cantidad2 y cliente_frecuente son IDENTIFIER
+Si = SI;                         // con mayúsculas ya no son palabras reservadas
+_privado = _otro_1;
+mostrar("");                     // cadena vacía

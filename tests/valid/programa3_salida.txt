@@ -1,0 +1,28 @@
+Token List:
+1: (KEYWORD, "cliente")
+2: (STRING, "Juan \"El Güero\" Pérez")
+3: (DELIMITER, ";")
+4: (KEYWORD, "servicio")
+5: (STRING, "Linea 1\nLinea 2\tcon tabulador y barra \\")
+6: (DELIMITER, ";")
+7: (IDENTIFIER, "cantidad2")
+8: (OPERATOR, "=")
+9: (IDENTIFIER, "cliente_frecuente")
+10: (DELIMITER, ";")
+11: (IDENTIFIER, "Si")
+12: (OPERATOR, "=")
+13: (IDENTIFIER, "SI")
+14: (DELIMITER, ";")
+15: (IDENTIFIER, "_privado")
+16: (OPERATOR, "=")
+17: (IDENTIFIER, "_otro_1")
+18: (DELIMITER, ";")
+19: (KEYWORD, "mostrar")
+20: (DELIMITER, "(")
+21: (STRING, "")
+22: (DELIMITER, ")")
+23: (DELIMITER, ";")
+
+No lexical errors found.
+
+Summary: 23 token(s), 0 lexical error(s).
